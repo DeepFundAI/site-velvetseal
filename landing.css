@@ -1,0 +1,80 @@
+/* Shared editorial landing page styles for VelvetSeal pSEO routes */
+
+.guide-shell { max-width: 1020px; margin: 0 auto; padding: 20px 22px 48px; }
+
+.topbar-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--brand);
+  color: #fffaf2;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.88rem;
+  user-select: none;
+}
+.topbar-nav-link:hover { background: var(--brand-hover); }
+
+.guide-hero {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px 28px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 22px;
+}
+
+.guide-hero h1 {
+  margin: 6px 0 10px;
+  font-family: var(--serif);
+  font-size: 2.05rem;
+  line-height: 1.18;
+}
+
+.guide-lead { margin: 0 0 18px; font-size: 1rem; color: var(--ink-muted); max-width: 72ch; }
+
+.guide-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.guide-btn-primary, .guide-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  user-select: none;
+}
+.guide-btn-primary { background: var(--brand); color: #fffaf2; }
+.guide-btn-primary:hover { background: var(--brand-hover); }
+.guide-btn-outline { border: 1.5px solid var(--brand); color: var(--brand); background: transparent; }
+
+.guide-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 26px;
+  margin-bottom: 18px;
+}
+.guide-section h2 { margin: 0 0 14px; font-family: var(--serif); font-size: 1.45rem; }
+
+.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.guide-card {
+  background: #faf5ed;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.guide-card h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.08rem; color: var(--brand); }
+.guide-card p { margin: 0; font-size: 0.9rem; color: var(--ink-muted); }
+
+.prompt-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 0.94rem; }
+
+@media (max-width: 780px) {
+  .guide-grid { grid-template-columns: minmax(0, 1fr); }
+  .guide-hero, .guide-section { padding: 20px 16px; }
+  .guide-hero h1 { font-size: 1.56rem; }
+}

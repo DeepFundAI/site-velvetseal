@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>VelvetSeal — Wax-Sealed Digital Keepsake Letters</title>
+  <link rel="canonical" href="https://seal.deepfundai.com/">
+  <meta name="description" content="Craft private wax-sealed digital letters with Polaroids, recipient-timezone midnight countdowns, ambient audio, and printable QR PDFs—zero uploads.">
+  <meta property="og:title" content="VelvetSeal — Wax-Sealed Digital Keepsake Letters">
+  <meta property="og:description" content="Seal a heartfelt letter in digital wax, add Polaroids, lock it until midnight in your recipient's time zone, and print a QR postcard PDF.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seal.deepfundai.com/">
+  <meta property="og:image" content="https://seal.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://seal.deepfundai.com/og-cover.jpg">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"VelvetSeal","url":"https://seal.deepfundai.com/","image":"https://seal.deepfundai.com/og-cover.jpg","applicationCategory":"LifestyleApplication","operatingSystem":"Any","description":"Browser-local wax-sealed digital keepsake letter studio with Polaroid photo previews, recipient-timezone midnight countdowns, and printable QR postcard PDFs (Free Preview).","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%238e1b29'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f6efe4' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23fff8ec' font-family='Georgia,serif' font-size='14' font-weight='bold'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./stage.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand-group" href="./">
+        <span class="brand-seal" aria-hidden="true">V</span>
+        <span class="brand-copy">
+          <span class="brand-name">VelvetSeal</span>
+          <span class="brand-sub">Wax-Sealed Keepsake Studio</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost" id="muteBtn" aria-pressed="false">Sound: On</button>
+        <button type="button" class="btn-outline btn-pricing" id="openPricingBtn"><span class="pricing-label-desktop">Pricing · $9.90 All-In</span><span class="pricing-label-mobile">Pricing ($9.90)</span></button>
+      </div>
+    </header>
+
+    <div class="recipient-banner" id="recipientBanner" hidden>
+      <span>You received a private wax-sealed keepsake letter · 100% ad-free &amp; zero tracking</span>
+    </div>
+
+    <main class="workspace-grid">
+      <section class="composer-panel" id="composerPanel" aria-label="Keepsake Composer">
+        <div class="panel-intro">
+          <span class="kicker">Zero-Upload Browser Preview · Ad-Free Gifting</span>
+          <h1>Seal a Letter Worth Keeping</h1>
+          <p class="panel-lead">Preview wax-seal unsealing, Polaroid photos, and recipient-timezone midnight countdowns privately in browser RAM—then share a free text link or export a printable QR keepsake card.</p>
+        </div>
+
+        <div class="control-block">
+          <span class="block-label">Occasion Presets</span>
+          <div class="chip-row">
+            <button type="button" class="chip-btn" data-template="new-year">New Year 2027</button>
+            <button type="button" class="chip-btn" data-template="valentine">Valentine's Day</button>
+            <button type="button" class="chip-btn" data-template="open-when">Open When</button>
+            <button type="button" class="chip-btn" data-template="anniversary">Anniversary</button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <span class="block-label">Stationery &amp; Wax Theme</span>
+          <div class="theme-picker" id="themePicker"></div>
+        </div>
+
+        <div class="control-block field-grid-2">
+          <label class="field-group">
+            <span>Recipient Name</span>
+            <input type="text" id="recipientInput" class="field-input" maxlength="80" placeholder="Elena">
+          </label>
+          <label class="field-group">
+            <span>From (Signature)</span>
+            <input type="text" id="senderInput" class="field-input" maxlength="80" placeholder="Marcus">
+          </label>
+        </div>
+
+        <div class="control-block">
+          <label class="field-group">
+            <span>Envelope Headline</span>
+            <input type="text" id="titleInput" class="field-input" maxlength="120" placeholder="Open at Midnight — Here Is to 2027">
+          </label>
+        </div>
+
+        <div class="control-block">
+          <label class="field-group">
+            <span>Letter Message</span>
+            <textarea id="bodyInput" class="field-textarea" rows="6" maxlength="3500" placeholder="Write something they will save forever..."></textarea>
+          </label>
+        </div>
+
+        <div class="control-block sub-card">
+          <div class="sub-card-head">
+            <span class="block-label">Recipient Time-Zone Midnight Lock</span>
+            <label class="switch-label">
+              <input type="checkbox" id="lockToggle" checked>
+              <span>Enable Timer</span>
+            </label>
+          </div>
+          <div id="lockFields">
+            <div class="chip-row compact-chips">
+              <button type="button" class="chip-btn" data-lock-preset="new-year-2027">New Year's Midnight 2027</button>
+              <button type="button" class="chip-btn" data-lock-preset="valentine-2027">Valentine's Day</button>
+              <button type="button" class="chip-btn" data-lock-preset="birthday-midnight">Birthday Midnight</button>
+              <button type="button" class="chip-btn" data-lock-preset="unlock-now">Open Anytime</button>
+            </div>
+            <div class="field-grid-3">
+              <label class="field-group">
+                <span>Unlock Date</span>
+                <input type="date" id="dateInput" class="field-input">
+              </label>
+              <label class="field-group">
+                <span>Local Time</span>
+                <input type="time" id="timeInput" class="field-input" value="00:00">
+              </label>
+              <label class="field-group">
+                <span>Recipient Time Zone</span>
+                <select id="tzSelect" class="field-input"></select>
+              </label>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="previewUnlockToggle">
+              <span>Preview Unlocked State (bypass timer locally to inspect your letter &amp; Polaroids)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="control-block sub-card">
+          <div class="sub-card-head">
+            <span class="block-label">Local Polaroid Memories (Up to 5 · ≤500 KB WebP Each)</span>
+            <button type="button" class="btn-soft-sm" id="loadSamplePhotosBtn">Load 3 Sample Polaroids</button>
+          </div>
+          <label class="photo-dropzone" id="photoDropzone" for="photoInput">
+            <strong>Drop up to 5 photos or tap to browse</strong>
+            <span>Auto-compressed to WebP in browser RAM via ObjectURL — zero server uploads before checkout.</span>
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple>
+          </label>
+          <p class="budget-line" id="photoBudget">0/5 photos · 0 KB / 2.50 MB</p>
+          <div class="photo-list" id="photoList"></div>
+        </div>
+
+        <div class="control-block field-grid-3">
+          <label class="field-group">
+            <span>Ambient Soundscape</span>
+            <select id="ambientSelect" class="field-input"></select>
+          </label>
+          <label class="field-group">
+            <span>Optional Passcode</span>
+            <input type="password" id="passcodeInput" class="field-input" maxlength="40" placeholder="Leave blank for open link">
+          </label>
+          <label class="field-group">
+            <span>Passcode Hint</span>
+            <input type="text" id="passcodeHintInput" class="field-input" maxlength="80" placeholder="e.g. Our coffee shop">
+          </label>
+        </div>
+
+        <div class="control-block share-box">
+          <span class="block-label">Share &amp; Printable Keepsake Card</span>
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="generateLinkBtn">Create Free Wax-Seal Link</button>
+            <button type="button" class="btn-outline" id="openRecipientViewBtn">Open Recipient View</button>
+          </div>
+          <input type="text" id="shareLinkOutput" class="field-input link-output" readonly placeholder="Click Create Free Wax-Seal Link to generate a zero-server #v1 URL..." aria-label="Generated wax-seal link">
+          <p class="stats-line" id="shareLinkStats">Free text wax-seal links encode directly in the URL fragment (#v1) — zero server storage, works immediately.</p>
+          <div class="action-row">
+            <button type="button" class="btn-soft" id="downloadA5Btn">Download A5 QR Card PDF</button>
+            <button type="button" class="btn-soft" id="download4x6Btn">Download 4×6 Postcard QR PDF</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage-column" aria-label="Interactive Wax Seal Preview">
+        <div id="stageHost" class="stage-host"></div>
+      </section>
+    </main>
+
+    <nav class="guides-strip" aria-label="VelvetSeal Occasion Guides">
+      <span class="guides-label">Keepsake Guides:</span>
+      <a href="./open-when-digital-letters/">Open When Digital Letters</a>
+      <a href="./scheduled-love-letter-link/">Scheduled Love Letter Link</a>
+      <a href="./long-distance-anniversary-website/">Long-Distance Anniversary Website</a>
+    </nav>
+
+    <footer class="site-footer">
+      <p class="legal-line">100% Client-Side Preview &amp; Fragment Link Studio · Zero Upload Before Checkout · Zero Ads · Zero Cookies</p>
+      <p class="footer-meta">VelvetSeal Free Preview · Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a> · <a href="https://seal.deepfundai.com/">seal.deepfundai.com</a></p>
+    </footer>
+  </div>
+
+  <dialog id="pricingModal" class="pricing-modal" aria-labelledby="pricingModalTitle">
+    <div class="modal-head">
+      <div>
+        <span class="kicker">Simple One-Time Pricing · No Add-On Traps</span>
+        <h2 id="pricingModalTitle">One Wax-Sealed Bundle — Everything Included</h2>
+      </div>
+      <button type="button" class="btn-ghost" id="closePricingBtn" aria-label="Close pricing dialog">Close ✕</button>
+    </div>
+    <div id="pricingBody" class="modal-body"></div>
+  </dialog>
+
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="./checkout-config.js"></script>
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>
